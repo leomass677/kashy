@@ -1,83 +1,84 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-heading: var(--font-bricolage);
-  --font-sans: var(--font-dm-sans);
-  --animate-float: float 5s ease-in-out infinite;
-  --animate-float-delayed: float-delayed 6s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes float-delayed {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(9px);
-  }
+  --font-heading: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --background-image-tint: var(--tint);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
 }
 
 :root {
-  --background: #f5f7f2;
-  --foreground: #111712;
+  color-scheme: light;
+  --bg: #f8faf5;
+  --fg: #12271a;
+  --muted: #566459;
+  --card: #ffffff;
+  --tint: linear-gradient(
+    180deg,
+    rgba(201, 219, 166, 0.42) 0%,
+    rgba(224, 232, 215, 0.41) 100%
+  );
+  --line: #dbe3d0;
+  --brand: #1b3320;
+  --on-brand: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151c15;
+  --fg: #f1f5ec;
+  --muted: #aab5a6;
+  --card: #1e271d;
+  --tint: linear-gradient(
+    180deg,
+    rgba(91, 106, 63, 0.42) 0%,
+    rgba(43, 54, 38, 0.41) 100%
+  );
+  --line: #354031;
+  --brand: #dde896;
+  --on-brand: #17240f;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
 }
 
 button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
+summary {
   cursor: pointer;
 }
 
-.theme-shell[data-theme="light"] {
-  --bg: #f5f7f2;
-  --fg: #111712;
-  --muted: #617066;
-  --card: #ffffff;
-  --soft: #edf1ea;
-  --border: #dce3da;
-}
-
-.theme-shell[data-theme="dark"] {
-  --bg: #07110b;
-  --fg: #f2f7f3;
-  --muted: #9aa8a0;
-  --card: #0d1a12;
-  --soft: #15251c;
-  --border: #1f3327;
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+  * {
+    transition: none !important;
   }
+}
+
+
+.card-linear{
+  border-radius: 10.488px;
+background: linear-gradient(180deg, rgba(232, 239, 218, 0.74) 0%, rgba(247, 250, 241, 0.72) 100%);
+box-shadow: -4px 16px 40px 0 rgba(0, 0, 0, 0.10);
+backdrop-filter: blur(6.554879188537598px);
 }
